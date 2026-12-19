@@ -69,6 +69,7 @@
                 stopDisplayLink()
                 BlobPointerTracker.shared.remove(self)
             } else {
+                window?.acceptsMouseMovedEvents = true
                 BlobPointerTracker.shared.add(self)
                 if !reduceMotion {
                     startDisplayLinkIfNeeded()
@@ -120,6 +121,7 @@
         }
 
         @objc private func step(_ link: CADisplayLink) {
+            refreshPointerPoint()
             let now = CACurrentMediaTime()
             let deltaTime = lastTimestamp == 0 ? 1.0 / 60.0 : min(max(now - lastTimestamp, 0), 0.1)
             lastTimestamp = now
@@ -153,6 +155,19 @@
                 blink: BlobGazeMath.blink(at: elapsed, seed: state.spec.hash),
                 breath: BlobGazeMath.breath(at: elapsed)
             )
+        }
+
+        private func refreshPointerPoint() {
+            guard let window else {
+                pointerPoint = nil
+                return
+            }
+            let screenPoint = NSEvent.mouseLocation
+            guard window.frame.contains(screenPoint) else {
+                pointerPoint = nil
+                return
+            }
+            pointerPoint = window.convertPoint(fromScreen: screenPoint)
         }
 
         private func pointerTarget() -> BlobVector? {

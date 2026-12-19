@@ -36,14 +36,6 @@
             }) {
                 monitors.append(monitor)
             }
-            if let monitor = NSEvent.addGlobalMonitorForEvents(
-                matching: [.mouseMoved, .leftMouseDragged, .rightMouseDragged],
-                handler: { [weak self] event in
-                    self?.handle(event: event)
-                }
-            ) {
-                monitors.append(monitor)
-            }
         }
 
         private func detachMonitors() {
@@ -64,8 +56,7 @@
         }
 
         private func window(containing screenPoint: CGPoint) -> NSWindow? {
-            let windows = NSApp.windows.filter(\.isVisible)
-            return windows.first { $0.frame.contains(screenPoint) } ?? windows.first { $0.isKeyWindow }
+            NSApp.windows.first { $0.isVisible && $0.frame.contains(screenPoint) }
         }
 
         private func handle(point: CGPoint?) {
