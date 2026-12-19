@@ -51,7 +51,7 @@ public struct BlobAvatar: View {
         let config = effectiveConfig
         let spec = BlobSpec(seed: seed, config: config)
         if animated {
-            #if canImport(UIKit)
+            #if canImport(UIKit) || canImport(AppKit)
                 BlobAvatarRepresentable(spec: spec, config: config, size: side, reduceMotion: reduceMotion)
                     .frame(width: side, height: side)
             #else
