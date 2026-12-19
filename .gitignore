@@ -1,7 +1,20 @@
+# Xcode and SwiftPM state
+.DS_Store
 .build/
 build/
-.swiftpm/
 DerivedData/
+.swiftpm/
+.swiftpm/xcode/package.resolved
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
 *.xcuserstate
-xcuserdata/
-.DS_Store
+
+# Local tooling
+opencode.json
+.opencode/
+.agents/
+skills-lock.json
+
+# Logs and crashes
+*.log
+*.crash
